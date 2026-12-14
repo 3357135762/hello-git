@@ -1,0 +1,26 @@
+{
+  "case_name": "1d_neumann_insulated",
+  "dimension": 1,
+  "domain": {"x": [0.0, 1.0]},
+  "grid": {"nx": 101},
+  "material": {"rho": 2.0, "cp": 0.5, "k": 1.0},
+  "time": {
+    "t_end": 0.05,
+    "dt": null,
+    "safety": 0.9,
+    "output_interval": 250
+  },
+  "initial_condition": {
+    "type": "expression",
+    "expression": "exp(-100*(x-0.5)*(x-0.5))"
+  },
+  "boundary_conditions": {
+    "x_left": {"type": "neumann", "flux": 0.0},
+    "x_right": {"type": "neumann", "flux": 0.0}
+  },
+  "output": {
+    "directory": "results/1d_neumann",
+    "prefix": "T",
+    "formats": ["vtk", "csv"]
+  }
+}

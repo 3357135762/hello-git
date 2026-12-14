@@ -1,0 +1,28 @@
+{
+  "case_name": "2d_gaussian_mixed_bc",
+  "dimension": 2,
+  "domain": {"x": [0.0, 1.0], "y": [0.0, 1.0]},
+  "grid": {"nx": 61, "ny": 61},
+  "material": {"rho": 1.0, "cp": 1.0, "k": 1.0},
+  "time": {
+    "t_end": 0.02,
+    "dt": null,
+    "safety": 0.9,
+    "output_interval": 100
+  },
+  "initial_condition": {
+    "type": "expression",
+    "expression": "exp(-50*((x-0.5)*(x-0.5)+(y-0.5)*(y-0.5)))"
+  },
+  "boundary_conditions": {
+    "x_left": {"type": "dirichlet", "value": 0.0},
+    "x_right": {"type": "dirichlet", "value": 0.0},
+    "y_bottom": {"type": "neumann", "gradient": 0.0},
+    "y_top": {"type": "neumann", "gradient": 0.0}
+  },
+  "output": {
+    "directory": "results/2d_gaussian",
+    "prefix": "T",
+    "formats": ["vtk", "csv"]
+  }
+}

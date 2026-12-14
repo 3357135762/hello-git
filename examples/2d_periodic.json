@@ -1,0 +1,28 @@
+{
+  "case_name": "2d_periodic_wave",
+  "dimension": 2,
+  "domain": {"x": [0.0, 1.0], "y": [0.0, 1.0]},
+  "grid": {"nx": 48, "ny": 48},
+  "material": {"rho": 1.0, "cp": 1.0, "k": 1.0},
+  "time": {
+    "t_end": 0.01,
+    "dt": null,
+    "safety": 0.9,
+    "output_interval": 50
+  },
+  "initial_condition": {
+    "type": "expression",
+    "expression": "sin(2*pi*x)*cos(2*pi*y)"
+  },
+  "boundary_conditions": {
+    "x_left": {"type": "periodic"},
+    "x_right": {"type": "periodic"},
+    "y_bottom": {"type": "periodic"},
+    "y_top": {"type": "periodic"}
+  },
+  "output": {
+    "directory": "results/2d_periodic",
+    "prefix": "T",
+    "formats": ["vtk", "csv"]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "case_name": "1d_dirichlet_sine_decay",
+  "dimension": 1,
+  "domain": {"x": [0.0, 1.0]},
+  "grid": {"nx": 101},
+  "material": {"rho": 1.0, "cp": 1.0, "k": 1.0},
+  "time": {
+    "t_end": 0.05,
+    "dt": null,
+    "safety": 0.9,
+    "strict_stability": false,
+    "output_interval": 250,
+    "max_steps": 100000
+  },
+  "initial_condition": {
+    "type": "expression",
+    "expression": "sin(pi*x) + 0.2*sin(3*pi*x)"
+  },
+  "boundary_conditions": {
+    "x_left": {"type": "dirichlet", "value": 0.0},
+    "x_right": {"type": "dirichlet", "value": 0.0}
+  },
+  "output": {
+    "directory": "results/1d_dirichlet",
+    "prefix": "T",
+    "formats": ["vtk", "csv"],
+    "write_initial": true,
+    "write_final": true
+  }
+}
