@@ -1,0 +1,53 @@
+###### 2D heat equation, fully periodic boundary conditions + localized initial hot spot
+###### alpha = 1.0, dr = 0.02, dt = 9.0e-5 <= 0.9 * dr^2/(4*alpha) = 9.0e-5
+###### initial condition: T = 1.0 inside an ellipsoid (lattice coordinates: core (25,25), radius 8),
+######                    T = 0.0 elsewhere.  Periodic BC conserves the arithmetic mean of T.
+###### uses stock MInDes geometry layer (.T), no C++ modification needed
+
+InputFile.debug = false
+
+Solver.Mesh.Nx = 51
+Solver.Mesh.Ny = 51
+Solver.Mesh.Nz = 1
+Solver.Mesh.dr = 0.02
+
+# 0 - FIXED, 1 - PERIODIC, 2 - ADIABATIC
+Solver.Mesh.BoundaryCondition.x_down = 1
+Solver.Mesh.BoundaryCondition.x_up = 1
+Solver.Mesh.BoundaryCondition.y_down = 1
+Solver.Mesh.BoundaryCondition.y_up = 1
+# note: MInDes spells the z-down key as z_dowm
+Solver.Mesh.BoundaryCondition.z_dowm = 2
+
+Solver.PCT.TimeInterval.dt = 9.0e-5
+Solver.Loop.begin_step = 0
+Solver.Loop.end_step = 222
+Solver.Loop.screen_loop_step = 50
+Solver.Loop.screen_output_step = 50
+Solver.Loop.vts_output_step = 50
+Solver.Loop.data_output_step = 1000000
+
+Solver.Parallel.openmp_thread_counts = 2
+Solver.Phases = {[(medium),()]}
+Solver.Comps = ()
+
+ModelsManager.Temp.equation = 1
+ModelsManager.Temp.Dtemp = (1.0)
+ModelsManager.Temp.convection = false
+
+Postprocess.PCT.VTS.temperature = true
+
+# background temperature = 0.0
+Preprocess.Microstructure.matrix = {[(0),(medium),()],[()],[(0.0)]}
+
+# geometry layer: ellipsoid hot spot with T = 1.0
+# .property = (phi_index, phi_name, geometry_type, rotation_gauge, reverse_region)
+#              geometry_type : 1 - Ellipsoid, 2 - Polyhedron
+# .ellipsoid = [(core_x, core_y, core_z), (radius_x, radius_y, radius_z), (rot_x, rot_y, rot_z)]
+# NOTE: geometry coordinates are lattice node indices (i, j, k), not physical x = i*dr
+Preprocess.Microstructure.geometry_layer_number = 1
+Preprocess.Microstructure.geometry_layer_0.property = (0,medium,1,0,false)
+Preprocess.Microstructure.geometry_layer_0.ellipsoid = [(25,25,0),(8,8,1),(0,0,0)]
+Preprocess.Microstructure.geometry_layer_0.T = 1.0
+Preprocess.Microstructure.geometry_layer_0.phi = 1.0
+Preprocess.Microstructure.geometry_layer_0.is_normalized = false

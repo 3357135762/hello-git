@@ -1,0 +1,48 @@
+###### 1D heat equation, Dirichlet T=0 at both ends, smooth sine initial condition
+###### requires the optional C++ patch (cpp_patch/AnalyticTemperature.h)
+######
+###### alpha = 1.0, x in [0,1], dr = 0.01, Nx = 101
+###### T(x,0) = sin(pi*x)  ->  exact solution T(x,t) = exp(-pi^2 t) * sin(pi*x)
+###### dt = 4.5e-5 <= 0.9 * dr^2/(2*alpha) = 4.5e-5
+###### t = 1111 * 4.5e-5 = 0.049995  ->  centre T(0.5,t) = 0.61057
+
+InputFile.debug = false
+
+Solver.Mesh.Nx = 101
+Solver.Mesh.Ny = 1
+Solver.Mesh.Nz = 1
+Solver.Mesh.dr = 0.01
+
+Solver.Mesh.BoundaryCondition.x_down = 0
+Solver.Mesh.BoundaryCondition.x_up = 0
+Solver.Mesh.BoundaryCondition.y_down = 2
+Solver.Mesh.BoundaryCondition.y_up = 2
+Solver.Mesh.BoundaryCondition.z_dowm = 2
+
+Solver.Mesh.BoundaryCondition.Temperature.Fix.boundary = [(0,0.0),(1,0.0)]
+
+Solver.PCT.TimeInterval.dt = 4.5e-5
+Solver.Loop.begin_step = 0
+Solver.Loop.end_step = 1111
+Solver.Loop.screen_loop_step = 250
+Solver.Loop.screen_output_step = 250
+Solver.Loop.vts_output_step = 250
+Solver.Loop.data_output_step = 1000000
+
+Solver.Parallel.openmp_thread_counts = 2
+Solver.Phases = {[(medium),()]}
+Solver.Comps = ()
+
+ModelsManager.Temp.equation = 1
+ModelsManager.Temp.Dtemp = (1.0)
+ModelsManager.Temp.convection = false
+
+Postprocess.PCT.VTS.temperature = true
+
+Preprocess.Microstructure.matrix = {[(0),(medium),()],[()],[(0.0)]}
+
+# analytic initial condition (needs cpp_patch): T(x,0) = sin(pi * x)
+Preprocess.AnalyticT.type = 2
+Preprocess.AnalyticT.offset = 0.0
+Preprocess.AnalyticT.amplitude = 1.0
+Preprocess.AnalyticT.kx = 3.141592653589793

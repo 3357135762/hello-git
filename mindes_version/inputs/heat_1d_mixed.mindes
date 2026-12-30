@@ -1,0 +1,41 @@
+###### 1D heat equation, mixed boundary conditions
+###### x_down: Dirichlet T=1.0 ; x_up: adiabatic (zero flux, dT/dx=0)
+###### alpha = 1.0, dr = 0.02, dt = 1.8e-4 <= 0.9 * dr^2/(2*alpha)
+###### zero flux at x_up => steady state is uniform T(x) = 1.0
+###### t_end = 5000 * 1.8e-4 = 0.9 (first mode decays as exp(-pi^2 t / 4) ~ 0.11)
+
+InputFile.debug = false
+
+Solver.Mesh.Nx = 51
+Solver.Mesh.Ny = 1
+Solver.Mesh.Nz = 1
+Solver.Mesh.dr = 0.02
+
+Solver.Mesh.BoundaryCondition.x_down = 0
+Solver.Mesh.BoundaryCondition.x_up = 2
+Solver.Mesh.BoundaryCondition.y_down = 2
+Solver.Mesh.BoundaryCondition.y_up = 2
+# note: MInDes spells the z-down key as z_dowm
+Solver.Mesh.BoundaryCondition.z_dowm = 2
+
+Solver.Mesh.BoundaryCondition.Temperature.Fix.boundary = [(0,1.0)]
+
+Solver.PCT.TimeInterval.dt = 1.8e-4
+Solver.Loop.begin_step = 0
+Solver.Loop.end_step = 5000
+Solver.Loop.screen_loop_step = 1000
+Solver.Loop.screen_output_step = 1000
+Solver.Loop.vts_output_step = 1000
+Solver.Loop.data_output_step = 1000000
+
+Solver.Parallel.openmp_thread_counts = 2
+Solver.Phases = {[(medium),()]}
+Solver.Comps = ()
+
+ModelsManager.Temp.equation = 1
+ModelsManager.Temp.Dtemp = (1.0)
+ModelsManager.Temp.convection = false
+
+Postprocess.PCT.VTS.temperature = true
+
+Preprocess.Microstructure.matrix = {[(0),(medium),()],[()],[(0.0)]}

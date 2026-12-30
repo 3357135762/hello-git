@@ -183,3 +183,13 @@ git push -u origin main
 ```
 
 仓库至少包含本 README、源码、示例配置、测试。`examples/results/` 为示例运行产物，已加入 `.gitignore`，无需提交。
+
+## 8. 其它版本
+
+- `heat_solver_single.py`：把 5 个模块合并成的单文件版本，接口与 `heat_solver.py` 完全一致
+  （`python heat_solver_single.py -c examples/1d_dirichlet.json`），便于只拷一个文件运行。
+- `mindes_version/`：**MInDes（MInDesOSv2）版**。MInDes 是中南大学开发的相场/微观组织智能设计软件（C++），
+  自带温度求解器，因此该版本不改求解器，而是把本作业的物理问题写成 MInDes 的 `.mindes` 输入文件：
+  1D/2D、Dirichlet（`FIXED` + `Temperature.Fix.boundary`）、绝热 Neumann（`ADIABATIC`）、周期（`PERIODIC`），
+  输出 ParaView 可读的 `.vts`；另附可选 C++ 头文件补丁支持解析型初始温度场、`check_vts.py` 校验脚本。
+  详细参数对照、运行方法与校验见 [`mindes_version/README.md`](mindes_version/README.md)。

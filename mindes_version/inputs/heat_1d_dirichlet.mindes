@@ -1,0 +1,44 @@
+###### 1D heat equation: rho*cp*dT/dt = k*d2T/dx2
+###### rho=1, cp=1, k=1 -> alpha = k/(rho*cp) = 1.0
+###### domain x=[0,1], dr=0.01, Nx=101; T(0,t)=T(1,t)=0; T(x,0)=1.0
+###### dt=4.5e-5 <= 0.9 * dr^2/(2*alpha) = 4.5e-5 (FTCS stability)
+###### runs with stock MInDes, no C++ modification needed
+
+InputFile.debug = false
+
+Solver.Mesh.Nx = 101
+Solver.Mesh.Ny = 1
+Solver.Mesh.Nz = 1
+Solver.Mesh.dr = 0.01
+
+# 0 - FIXED, 1 - PERIODIC, 2 - ADIABATIC
+Solver.Mesh.BoundaryCondition.x_down = 0
+Solver.Mesh.BoundaryCondition.x_up = 0
+Solver.Mesh.BoundaryCondition.y_down = 2
+Solver.Mesh.BoundaryCondition.y_up = 2
+# note: MInDes spells the z-down key as z_dowm
+Solver.Mesh.BoundaryCondition.z_dowm = 2
+
+# Dirichlet temperature: 0 - x_down, 1 - x_up, 2 - y_down, 3 - y_up, 4 - z_down, 5 - z_up
+Solver.Mesh.BoundaryCondition.Temperature.Fix.boundary = [(0,0.0),(1,0.0)]
+
+Solver.PCT.TimeInterval.dt = 4.5e-5
+Solver.Loop.begin_step = 0
+Solver.Loop.end_step = 1111
+Solver.Loop.screen_loop_step = 250
+Solver.Loop.screen_output_step = 250
+Solver.Loop.vts_output_step = 250
+Solver.Loop.data_output_step = 1000000
+
+Solver.Parallel.openmp_thread_counts = 2
+Solver.Phases = {[(medium),()]}
+Solver.Comps = ()
+
+ModelsManager.Temp.equation = 1
+ModelsManager.Temp.Dtemp = (1.0)
+ModelsManager.Temp.convection = false
+
+Postprocess.PCT.VTS.temperature = true
+
+# microstructure matrix: {[(phase_index),(phase_name),()],[()],[(initial_temperature)]}
+Preprocess.Microstructure.matrix = {[(0),(medium),()],[()],[(1.0)]}

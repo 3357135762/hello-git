@@ -2,4 +2,8 @@ __pycache__/
 *.py[cod]
 examples/results/
 results/
+results_single/
 .venv/
+# MInDes runtime outputs (created next to each .mindes input)
+mindes_version/inputs/*/
+path.in
